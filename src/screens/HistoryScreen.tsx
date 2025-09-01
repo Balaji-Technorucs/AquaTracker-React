@@ -5,6 +5,7 @@ import { useTheme } from '../theme/ThemeProvider';
 import Header from '../components/Header';
 import Svg, { Path, Line, Rect, Circle } from 'react-native-svg';
 import { Ionicons } from '@expo/vector-icons';
+import { useNavigation } from '@react-navigation/native';
 
 const Bar: React.FC<{ value: number; active?: boolean }> = ({ value, active }) => {
 	const height = Math.max(16, Math.min(220, value));
@@ -24,10 +25,11 @@ const Bar: React.FC<{ value: number; active?: boolean }> = ({ value, active }) =
 
 const HistoryScreen: React.FC = () => {
 	const { colors } = useTheme();
+	const navigation = useNavigation();
 	return (
 		<ScrollView style={{ flex: 1, backgroundColor: colors.background }} contentContainerStyle={{ paddingBottom: 28 }}>
 			<LinearGradient colors={["#F6FBFF", "#EAF4FF"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 360 }} />
-			<Header />
+			<Header onNotificationPress={() => navigation.navigate('Notifications' as never)} />
 			<View style={{ paddingHorizontal: 20 }}>
 				<Text style={{ fontWeight: '800', color: colors.text, fontSize: 18, marginBottom: 10 }}>Hydration history</Text>
 				{/* Subheader */}
@@ -45,7 +47,7 @@ const HistoryScreen: React.FC = () => {
 					<View style={{ height: 240 }}>
 						{(() => {
 							const max = 500;
-							const values = [300, 380, 450, 500, 480, 420];
+							const values = [300, 420, 450, 500, 520, 490];
 							const chartHeight = 180;
 							const baselineY = 210;
 							const leftPadding = 40;
@@ -122,13 +124,13 @@ const HistoryScreen: React.FC = () => {
 						<Text style={{ marginLeft: 8, color: '#6B7280', fontWeight: '700' }}>More Insights</Text>
 					</View>
 					<View style={{ flexDirection: 'row' }}>
-						<LinearGradient colors={["#1095F6", "#0EA5E9"]} style={[styles.insightPill, { marginRight: 12 }]}> 
+						<LinearGradient colors={["#0C95DF", "#6BBEEA"]} style={[styles.insightPill, { marginRight: 12 }]}> 
 							<Text style={{ fontWeight: '900', color: '#fff', fontSize: 18 }}>5.50 Lts</Text>
 							<Text style={{ color: '#E6F4FF' }}>Most liters drunk per day</Text>
 						</LinearGradient>
-						<View style={[styles.insightPill, { backgroundColor: '#fff', borderWidth: 1, borderColor: '#E6EFFA' }]}> 
-							<Text style={{ fontWeight: '900', color: '#1095F6', fontSize: 18 }}>3 Lts</Text>
-							<Text style={{ color: colors.subtleText }}>Daily drinking average</Text>
+						<View style={[styles.insightPill, { backgroundColor: '#F7F9FA', borderWidth: 1, borderColor: '#EEEEEE' }]}> 
+							<Text style={{ fontWeight: '900', color: '#1E6E99', fontSize: 18 }}>3 Lts</Text>
+							<Text style={{ color: '#1E6E99' }}>Daily drinking average</Text>
 						</View>
 					</View>
 				</LinearGradient>
@@ -137,7 +139,7 @@ const HistoryScreen: React.FC = () => {
 				<LinearGradient colors={["#FFFFFF", "#F7FAFF"]} style={[styles.card, { marginTop: 14 }]}> 
 					<Text style={{ color: colors.subtleText, marginBottom: 10, fontWeight: '700' }}>Weekly rewind</Text>
 					{[
-						{ amount: '3000 ML', goal: '3000 ML', note: 'Target completed', tone: '#12B981' },
+						{ amount: '3000 ML', goal: '3000 ML', note: 'Target completed', tone: '#0C95DF' },
 						{ amount: '2500 ML', goal: '3000 ML', note: '500 ML missed', tone: '#EF4444' }
 					].map((row, i) => (
 						<View key={i} style={{ paddingVertical: 12, borderBottomWidth: i === 1 ? 0 : 1, borderColor: '#EEF2F7', flexDirection: 'row', justifyContent: 'space-between' }}>

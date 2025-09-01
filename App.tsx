@@ -1,5 +1,5 @@
 import 'react-native-gesture-handler';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { View, Platform, TouchableOpacity, Text } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { NavigationContainer } from '@react-navigation/native';
@@ -12,9 +12,11 @@ import HomeScreen from './src/screens/HomeScreen';
 import HistoryScreen from './src/screens/HistoryScreen';
 import ProfileScreen from './src/screens/ProfileScreen';
 import SettingsScreen from './src/screens/SettingsScreen';
+import NotificationScreen from './src/screens/NotificationScreen';
 import { Ionicons } from '@expo/vector-icons';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { eventBus } from './src/utils/EventBus';
+import NotificationService from './src/utils/NotificationService';
 
 enableScreens(true);
 const Stack = createNativeStackNavigator();
@@ -102,6 +104,31 @@ function Tabs() {
 }
 
 export default function App() {
+  useEffect(() => {
+    const initializeNotifications = async () => {
+      const notificationService = NotificationService.getInstance();
+      
+      try {
+        // Request permissions
+        const hasPermissions = await notificationService.requestPermissions();
+        
+        if (hasPermissions) {
+          // Schedule hourly water reminders
+          await notificationService.scheduleHourlyWaterReminders();
+          console.log('✅ Notifications initialized successfully');
+          console.log('📱 Local notifications are working (Expo Go compatible)');
+          console.log('🔔 You will receive a test notification in 1 minute');
+        } else {
+          console.log('❌ Notification permissions not granted');
+        }
+      } catch (error) {
+        console.error('Error initializing notifications:', error);
+      }
+    };
+
+    initializeNotifications();
+  }, []);
+
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
@@ -110,6 +137,7 @@ export default function App() {
             <StatusBar style="dark" />
             <Stack.Navigator>
               <Stack.Screen name="Root" component={Tabs} options={{ headerShown: false }} />
+              <Stack.Screen name="Notifications" component={NotificationScreen} options={{ headerShown: false }} />
             </Stack.Navigator>
           </NavigationContainer>
         </ThemeProvider>

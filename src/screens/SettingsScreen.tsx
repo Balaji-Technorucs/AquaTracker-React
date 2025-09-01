@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Header from '../components/Header';
+import { useNavigation } from '@react-navigation/native';
 
 const Pill: React.FC<{ label: string; active?: boolean }>=({ label, active }) => (
 	<View style={{ paddingHorizontal: 14, paddingVertical: 10, borderRadius: 10, borderWidth: 1, borderColor: active ? '#0EA5E9' : '#E5E7EB', backgroundColor: active ? '#E8F5FF' : '#fff' }}>
@@ -22,10 +23,11 @@ const DeviceRow: React.FC<{ title: string; meta: string; highlight?: boolean }>=
 );
 
 const SettingsScreen: React.FC = () => {
+	const navigation = useNavigation();
 	return (
 		<View style={{ flex: 1, backgroundColor: '#FFFFFF' }}>
 			<LinearGradient colors={["#F6FBFF", "#EAF4FF"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 340 }} />
-			<Header />
+			<Header onNotificationPress={() => navigation.navigate('Notifications' as never)} />
 			<View style={{ paddingHorizontal: 20 }}>
 				<Text style={{ fontWeight: '700', color: '#111827', marginBottom: 12 }}>Settings</Text>
 				{/* Daily Water Goal */}

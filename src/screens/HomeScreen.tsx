@@ -1,14 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Modal, TextInput, Pressable, Platform, Image } from 'react-native';
-import { useTheme } from '../theme/ThemeProvider';
+import { useTheme}  from '../theme/ThemeProvider';
 import { LinearGradient } from 'expo-linear-gradient';
 import Svg, { Circle, Defs, LinearGradient as SvgLinearGradient, Stop } from 'react-native-svg';
 import { Ionicons } from '@expo/vector-icons';
 import Header from '../components/Header';
 import { eventBus } from '../utils/EventBus';
+import { useNavigation } from '@react-navigation/native';
+import NotificationService from '../utils/NotificationService';
 
 const HomeScreen: React.FC = () => {
 	const { colors, typography, spacing, radii } = useTheme();
+	const navigation = useNavigation();
 	const [isGoalOpen, setGoalOpen] = useState<boolean>(false);
 	const [targetMl, setTargetMl] = useState<string>('');
 	const [frequency, setFrequency] = useState<'today' | 'daily'>('daily');
@@ -32,7 +35,7 @@ const HomeScreen: React.FC = () => {
 		{ id: '6', amount: 1250, time: '1:00 PM', ago: '7 hours ago' },
 		{ id: '7', amount: 1500, time: '12:00 PM', ago: '8 hours ago' },
 		{ id: '8', amount: 1750, time: '11:00 AM', ago: '9 hours ago' },
-		{ id: '9', amount: 300, time: '9:00 PM', ago: '3 hours ago' },
+		{ id: '9', amount: 300, time: '9:00 PM', ago: '3 hours ago' }
 	];
 
 	useEffect(() => {
@@ -49,11 +52,11 @@ const HomeScreen: React.FC = () => {
 				end={{ x: 1, y: 1 }}
 				style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 340 }}
 			/>
-			<Header />
+			<Header onNotificationPress={() => navigation.navigate('Notifications' as never)} />
 
 			<View style={{ paddingHorizontal: 20, paddingTop: 8 }}>
 				<Text style={{ color: colors.text, fontSize: 24, fontFamily: 'Poppins_800ExtraBold' }}>Good Morning,</Text>
-				<Text style={{ color: colors.text, fontSize: 24, fontFamily: 'Poppins_800ExtraBold', marginBottom: 8 }}>Elizabeth!</Text>
+				<Text style={{ color: colors.text, fontSize: 24, fontFamily: 'Poppins_800ExtraBold', marginBottom: 8 }}>Balaji M!</Text>
 				<Text style={{ color: colors.subtleText, marginBottom: 20, fontFamily: 'Poppins_400Regular' }}>Start your day with a glass of water.</Text>
 
 				<View style={{ alignItems: 'center', marginBottom: 20 }}>
@@ -107,16 +110,34 @@ const HomeScreen: React.FC = () => {
 					</LinearGradient>
 				</View>
 
-				<Text style={{ color: colors.text, fontWeight: '700', textAlign: 'center', marginBottom: 12 }}>Quick Add</Text>
+				<Text style={{ color: colors.text, fontWeight: '800', textAlign: 'center', marginBottom: 12 }}>Quick Add</Text>
 				<View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 12 }}>
 					{quickAdd.map(q => (
 						<TouchableOpacity key={q} activeOpacity={0.9} style={{ flex: 1, marginRight: q !== quickAdd[quickAdd.length - 1] ? 12 : 0 }}>
-							<LinearGradient colors={["#1095F6", "#0873EA"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ padding: 16, borderRadius: radii.md, alignItems: 'center' }}>
+							<LinearGradient colors={["#0C95DF", "#42BDFF"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ padding: 16, borderRadius: radii.md, alignItems: 'center' }}>
 								<Text style={{ color: '#fff', fontWeight: '800' }}>{q} ML</Text>
 							</LinearGradient>
 						</TouchableOpacity>
 					))}
 				</View>
+
+				{/* Test Notification Button */}
+				<TouchableOpacity 
+					onPress={async () => {
+						const notificationService = NotificationService.getInstance();
+						await notificationService.scheduleLocalNotificationTest();
+						alert('Local notification scheduled! It will appear in 2 seconds.');
+					}}
+					style={{ 
+						backgroundColor: '#FF6B6B', 
+						padding: 12, 
+						borderRadius: 8, 
+						alignItems: 'center', 
+						marginBottom: 12 
+					}}
+				>
+					<Text style={{ color: '#fff', fontWeight: '600' }}>🔔 Test Local Notification</Text>
+				</TouchableOpacity>
 
 				{/* Custom amount input + Add button */}
 				<View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 16 }}>
@@ -140,6 +161,7 @@ const HomeScreen: React.FC = () => {
 					<Text style={{ color: colors.text, fontWeight: '700', marginBottom: 8 }}>Today's timeline</Text>
 					{timeline.map(item => (
 						<View key={item.id} style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 12 }}>
+							<Ionicons name="water" color={colors.text} />
 							<Text style={{ color: colors.text, fontWeight: '700' }}>{item.amount} ML</Text>
 							<Text style={{ color: colors.subtleText }}>{item.time} · {item.ago}</Text>
 						</View>

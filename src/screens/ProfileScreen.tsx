@@ -2,12 +2,14 @@ import React from 'react';
 import { View, Text, StyleSheet, Image } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Header from '../components/Header';
+import { useNavigation } from '@react-navigation/native';
 
 const ProfileScreen: React.FC = () => {
+	const navigation = useNavigation();
 	return (
 		<View style={{ flex: 1, backgroundColor: '#FFFFFF' }}>
 			<LinearGradient colors={["#F6FBFF", "#EAF4FF"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 340 }} />
-			<Header />
+			<Header onNotificationPress={() => navigation.navigate('Notifications' as never)} />
 			<View style={{ paddingHorizontal: 20 }}>
 				<Text style={{ fontWeight: '700', color: '#111827', marginBottom: 12 }}>My Profile</Text>
 				<LinearGradient colors={["#FFFFFF", "#F4F8FF"]} style={styles.card}>
@@ -22,7 +24,7 @@ const ProfileScreen: React.FC = () => {
 								borderColor: '#E5F1FF'
 							}} 
 						/>
-						<Text style={{ fontFamily: 'Poppins_800ExtraBold', color: '#111827', fontSize: 18 }}>Elizabeth madona</Text>
+						<Text style={{ fontFamily: 'Poppins_800ExtraBold', color: '#111827', fontSize: 18 }}>Balaji M</Text>
 						<Text style={{ fontFamily: 'Poppins_400Regular', color: '#6B7280', marginBottom: 10 }}>Joined Mar 2025</Text>
 						<View style={{ paddingVertical: 8, paddingHorizontal: 12, borderRadius: 12, borderWidth: 1, borderColor: '#E5E7EB' }}>
 							<Text>Scan & Add device</Text>
@@ -31,11 +33,11 @@ const ProfileScreen: React.FC = () => {
 
 					<Text style={styles.sectionTitle}>My details</Text>
 					{[
-						{ label: 'Username', value: '@elizmad' },
-						{ label: 'Email', value: 'elizmad@xyz.com' },
-						{ label: 'Date of Birth', value: '08-12-2003' },
-						{ label: 'Age', value: '22' },
-						{ label: 'Weight (Kg)', value: '70' },
+						{ label: 'Username', value: '@Balaji' },
+						{ label: 'Email', value: 'Balaji@Technorucs.com' },
+						{ label: 'Date of Birth', value: '17-02-2004' },
+						{ label: 'Age', value: '21' },
+						{ label: 'Weight (Kg)', value: '59' },
 						{ label: 'Activity Level', value: 'Moderate (some exercise)' },
 						{ label: 'Hydration rate (daily basis)', value: '6.3 / 10', accent: true }
 					].map((row, i) => (
