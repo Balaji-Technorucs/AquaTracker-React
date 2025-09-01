@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "882904017",
+    "project_id": "aquatrackerproject",
+    "storage_bucket": "aquatrackerproject.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:882904017:android:bfb9c45ee624f4c6d5eef0",
+        "android_client_info": {
+          "package_name": "com.anonymous.FigmaApp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBepPuGA_mRAUdPckl98c9Cu58EbVa-T2k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:882904017:android:29d6ddf56d02f8b7d5eef0",
+        "android_client_info": {
+          "package_name": "com.aquatracker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBepPuGA_mRAUdPckl98c9Cu58EbVa-T2k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
